@@ -22,7 +22,13 @@ services:
     build:
       context: ./backend
       target: build
-    command: ["npm", "run", "db:migrate"]
+    command:
+      - sh
+      - -c
+      - >
+        npm run db:migrate &&
+        npx sequelize-cli db:seed --seed 20261206000001-admin-user.js --seeders-storage sequelize &&
+        npx sequelize-cli db:seed --seed 20261206000002-masters.js --seeders-storage sequelize
     environment: &api-environment
       NODE_ENV: production
       PORT: 4000
