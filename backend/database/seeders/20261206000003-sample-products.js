@@ -151,6 +151,8 @@ const PRODUCTS = [
 
 module.exports = {
   async up(queryInterface) {
+    if (process.env.NODE_ENV === 'production') return;
+
     const sq = queryInterface.sequelize;
     const select = (sql) => sq.query(sql, { type: sq.QueryTypes.SELECT });
     const map = async (sql, key = (r) => r.name) =>
