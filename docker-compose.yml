@@ -27,8 +27,8 @@ services:
       - -c
       - >
         npm run db:migrate &&
-        npx sequelize-cli db:seed --seed 20261206000001-admin-user.js --seeders-storage sequelize &&
-        npx sequelize-cli db:seed --seed 20261206000002-masters.js --seeders-storage sequelize
+        npx sequelize-cli db:seed --seed 20261206000001-admin-user.js &&
+        npx sequelize-cli db:seed --seed 20261206000002-masters.js
     environment: &api-environment
       NODE_ENV: production
       PORT: 4000

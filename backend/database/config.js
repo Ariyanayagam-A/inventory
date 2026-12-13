@@ -14,6 +14,8 @@ const base = {
   dialect: 'mysql',
   timezone: '+05:30',
   define: { underscored: true },
+  seederStorage: 'sequelize',
+  seederStorageTableName: 'SequelizeData',
   ...(useSsl && { dialectOptions: { ssl: { rejectUnauthorized: false } } }),
 };
 
